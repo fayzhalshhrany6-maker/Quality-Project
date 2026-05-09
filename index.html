@@ -3,28 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مشروع استدامة | قسم الإحصاء</title>
+    <title>مشروع استدامة | بصمة استدامة</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --beige: #FDFBF7;
+            --bg-olive: #A7AD9B; /* لون الخلفية من الصورة */
             --honey: #E4A853;
-            --light-green: #8DB580;
             --dark-green: #4A6741;
-            --text-color: #3E3E3E;
-            --white: #ffffff;
+            --text-white: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.1);
         }
 
         body {
             font-family: 'Tajawal', sans-serif;
-            background-color: var(--beige);
-            color: var(--text-color);
+            background-color: var(--bg-olive);
+            color: var(--text-white);
             margin: 0;
             padding: 0;
             scroll-behavior: smooth;
             line-height: 1.6;
         }
 
+        /* الهيدر */
         header {
             background-color: rgba(255, 255, 255, 0.95);
             padding: 10px 5%;
@@ -32,60 +32,79 @@
             width: 90%;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
             display: flex;
             flex-direction: column;
             align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
         .logo { font-weight: bold; font-size: 1.2rem; color: var(--dark-green); margin-bottom: 5px; }
-        nav { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-        nav a { text-decoration: none; color: var(--dark-green); font-size: 0.85rem; font-weight: 500; }
+        nav { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        nav a { text-decoration: none; color: var(--dark-green); font-size: 0.85rem; font-weight: bold; }
 
+        /* قسم الهيرو المطبق من الصورة */
         .hero {
-            height: 80vh;
-            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1605650112111-85e683398939?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            color: white;
             padding: 0 20px;
+            margin-top: 50px;
         }
 
-        .hero h1 { font-size: 1.8rem; margin-bottom: 15px; }
-        .hero p { font-size: 1rem; max-width: 90%; }
+        .hero h1 { 
+            font-size: 2.2rem; 
+            margin-bottom: 20px; 
+            line-height: 1.4;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero p { font-size: 1.1rem; max-width: 90%; opacity: 0.9; margin-bottom: 30px; }
 
-        .btn { padding: 10px 25px; border-radius: 25px; text-decoration: none; margin: 5px; font-weight: bold; font-size: 0.9rem; display: inline-block; }
-        .btn-honey { background-color: var(--honey); color: white; }
-        .btn-green { background-color: var(--light-green); color: white; }
+        .btn { 
+            width: 80%;
+            max-width: 300px;
+            padding: 15px; 
+            border-radius: 30px; 
+            text-decoration: none; 
+            margin: 10px 0; 
+            font-weight: bold; 
+            font-size: 1rem; 
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-honey { background-color: var(--honey); color: white; border: none; }
+        .btn-light-green { background-color: #8DB580; color: white; border: none; }
 
-        section { padding: 50px 20px; text-align: center; }
-        h2 { color: var(--dark-green); font-size: 1.5rem; margin-bottom: 30px; position: relative; padding-bottom: 10px; }
-        h2::after { content: ''; width: 50px; height: 3px; background: var(--honey); position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+        /* الأقسام العامة */
+        section { padding: 60px 20px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        h2 { font-size: 1.8rem; margin-bottom: 30px; color: var(--text-white); }
 
         .grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
-        @media (min-width: 600px) { .grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); } }
 
-        .card { background: var(--white); padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border-bottom: 4px solid var(--honey); text-align: right; }
-        .card h3 { font-size: 1.1rem; color: var(--dark-green); margin-top: 0; }
-        .card p { font-size: 0.9rem; margin-bottom: 0; }
+        .card { 
+            background: var(--card-bg); 
+            padding: 20px; 
+            border-radius: 15px; 
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: right; 
+        }
+        .card h3 { font-size: 1.2rem; color: var(--honey); margin-top: 0; }
+        .card p { font-size: 0.95rem; margin-bottom: 0; }
 
-        /* ستايل مخصص لتعريف الإحصاء */
-        .stat-detail-box { background: white; padding: 20px; border-radius: 15px; text-align: right; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border-right: 5px solid var(--honey); }
-        .stat-detail-box h4 { color: var(--honey); margin-bottom: 10px; font-size: 1.05rem; }
-        .stat-detail-box p { font-size: 0.9rem; color: #555; margin: 5px 0; }
+        /* مراحل التصنيع */
+        .steps-container { text-align: right; max-width: 500px; margin: 0 auto; }
+        .step-item { background: rgba(255,255,255,0.05); margin-bottom: 10px; padding: 15px; border-radius: 10px; border-right: 4px solid var(--honey); }
 
-        .stats-section { background-color: var(--dark-green); color: white; }
-        .stats-section h2 { color: white; }
-        .stat-number { font-size: 2.2rem; display: block; color: var(--honey); font-weight: bold; }
+        /* الاستبانة */
+        .survey-container { background: white; color: #333; padding: 25px; border-radius: 20px; margin-top: 20px; }
+        .survey-option { background: #f0f0f0; margin: 10px 0; padding: 12px; border-radius: 10px; cursor: pointer; font-weight: bold; color: var(--dark-green); transition: 0.3s; }
+        .survey-option:hover { background: var(--honey); color: white; }
 
-        .survey-container { background: var(--white); padding: 25px; border-radius: 20px; max-width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
-        .survey-option { background: var(--beige); margin: 8px 0; padding: 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: bold; }
-
-        footer { background: #333; color: white; padding: 30px 20px; font-size: 0.85rem; }
-        .quote { font-style: italic; font-size: 1.1rem; color: var(--honey); margin-bottom: 10px; }
+        footer { padding: 40px 20px; font-size: 0.85rem; opacity: 0.8; }
     </style>
 </head>
 <body>
@@ -93,94 +112,82 @@
 <header>
     <div class="logo">بصمة استدامة 🐝</div>
     <nav>
-        <a href="#about">من نحن</a>
-        <a href="#stats-info">علم الإحصاء</a>
+        <a href="#stat-def">الإحصاء</a>
         <a href="#quality">الجودة</a>
+        <a href="#steps">مراحلنا</a>
         <a href="#survey">الاستبانة</a>
     </nav>
 </header>
 
 <section class="hero">
-    <h1>بديل مستدام للبلاستيك… بجودة مدروسة وإحصاء دقيق</h1>
+    <h1>بديل مستدام<br>للبلاستيك...<br>بجودة مدروسة<br>وإحصاء دقيق</h1>
     <p>نحو مستقبل أخضر يجمع بين دقة الأرقام وحماية الأرض.</p>
-    <div class="hero-btns">
-        <a href="#about" class="btn btn-honey">اكتشف المشروع</a>
-        <a href="#stats-info" class="btn btn-green">الإحصاء والاستدامة</a>
-    </div>
+    <a href="#quality" class="btn btn-honey">اكتشف المشروع</a>
+    <a href="#stat-def" class="btn btn-light-green">الإحصاء والاستدامة</a>
 </section>
 
-<section id="stats-info">
-    <h2>ما هو علم الإحصاء؟</h2>
-    <div class="stat-detail-box">
-        <p>هو فرع من الرياضيات التطبيقية يختص بجمع، تنظيم، تحليل، تفسير، وعرض البيانات. يهدف إلى تحويل البيانات الخام إلى معلومات مفيدة لاستخلاص استنتاجات دقيقة، التنبؤ بالظواهر، ودعم اتخاذ القرارات في مجالات متنوعة كالاقتصاد، الطب، والعلوم الاجتماعية.</p>
+<!-- قسم تعريف الإحصاء الجديد -->
+<section id="stat-def">
+    <h2>علم الإحصاء</h2>
+    <div class="card" style="text-align: center; margin-bottom: 20px;">
+        <p>هو فرع من الرياضيات التطبيقية يختص بجمع، تنظيم، تحليل، وتفسير البيانات لدعم اتخاذ القرارات في مختلف المجالات.</p>
     </div>
-
     <div class="grid">
         <div class="card">
-            <h3>أقسام الإحصاء الرئيسية</h3>
-            <p>• <b>الإحصاء الوصفي:</b> ينظم ويلخص البيانات باستخدام مقاييس ورسوم بيانية.<br>
-            • <b>الإحصاء الاستدلالي:</b> يستخدم بيانات العينة لاستنتاج خصائص المجتمع.</p>
-        </div>
-        <div class="card">
-            <h3>الأهداف والأهمية</h3>
-            <p>• اتخاذ قرارات مدروسة قائمة على حقائق رقمية.<br>
-            • تحليل البيانات بكثافة وفهمها.<br>
-            • الوصول لاستنتاجات علمية دقيقة وتنبؤ بالاتجاهات.</p>
-        </div>
-        <div class="card">
-            <h3>مجالات الاستخدام</h3>
-            <p>يُستخدم بشكل أساسي في البحوث الطبية، التعداد السكاني، الأعمال والاقتصاد، والعلوم الطبيعية.</p>
+            <h3>كيف يساعدنا؟</h3>
+            <p>• <b>رصد الانحرافات:</b> التأكد من دقة المقاسات والجودة في كل قطعة.<br>
+            • <b>التحكم بالعمليات:</b> استخدام العينات وخرائط التحكم لثبات الجودة.<br>
+            • <b>التنبؤ بالمشكلات:</b> اكتشاف الأخطاء إحصائياً قبل وصول المنتج لك.</p>
         </div>
     </div>
 </section>
 
-<section id="about" style="background-color: #f9f9f9;">
-    <h2>من نحن؟</h2>
-    <p style="font-size: 1rem; max-width: 800px; margin: 0 auto; color: #555;">
-        نحن طالبات في قسم الإحصاء بجامعة الملك عبدالعزيز، نهدف لتقديم بديل مستدام لأغطية البلاستيك باستخدام شمع النحل الطبيعي، مع توظيف الأساليب الإحصائية لضمان الجودة.
-    </p>
-</section>
-
+<!-- قسم الجودة المحدث -->
 <section id="quality">
-    <h2>معايير الجودة</h2>
+    <h2>ما هي الجودة؟</h2>
     <div class="grid">
-        <div class="card"><h3>✨ الإتقان</h3><p>صناعة يدوية بلمسات احترافية تضمن دقة التفاصيل.</p></div>
-        <div class="card"><h3>📏 المطابقة</h3><p>مطابقة لأعلى المعايير الصحية لسلامة الأطعمة.</p></div>
-        <div class="card"><h3>🌿 الاستدامة</h3><p>منتج صديق للبيئة 100% وقابل للتحلل طبيعياً.</p></div>
+        <div class="card"><h3>الإتقان</h3><p>صناعة يدوية بلمسات احترافية.</p></div>
+        <div class="card"><h3>المطابقة</h3><p>مطابقة لأعلى المعايير الصحية.</p></div>
+        <div class="card"><h3>الكفاءة</h3><p>أداء مثالي في حفظ الأطعمة.</p></div>
+        <div class="card"><h3>الاستدامة</h3><p>منتج صديق للبيئة 100%.</p></div>
     </div>
 </section>
 
-<section id="stats" class="stats-section">
-    <h2>الإحصاء بالأرقام</h2>
-    <div class="grid">
-        <div class="stat-item"><span class="stat-number">61%</span> هدر البلاستيك محلياً</div>
-        <div class="stat-item"><span class="stat-number">94%</span> استعداد لاستخدام البدائل</div>
-        <div class="stat-item"><span class="stat-number">9%</span> تدوير البلاستيك عالمياً</div>
+<!-- قسم مراحل التصنيع -->
+<section id="steps">
+    <h2>مراحل التصنيع</h2>
+    <div class="steps-container">
+        <div class="step-item">1. إعداد الغطاء من شمع النحل والقطن الطبيعي.</div>
+        <div class="step-item">2. قص وتشكيل الغطاء بالمقاسات المحددة.</div>
+        <div class="step-item">3. فحص جودة المنتج إحصائياً (الوزن والمطابقة).</div>
+        <div class="step-item">4. تغليف مستدام يحافظ على هوية المنتج.</div>
     </div>
+    <p style="margin-top: 20px; font-weight: bold; color: var(--honey);">"يتم فحص الجودة إحصائيًا لضمان أفضل نتيجة."</p>
 </section>
 
+<!-- الاستبانة -->
 <section id="survey">
     <h2>شاركنا برأيك</h2>
     <div class="survey-container" id="surveyBox">
-        <h3 style="font-size: 1rem; margin-bottom: 15px;">هل ستستخدم أغطية شمع النحل كبديل للبلاستيك؟</h3>
+        <p style="font-weight: bold; margin-bottom: 15px;">هل ستستخدم أغطية شمع النحل كبديل للبلاستيك؟</p>
         <div class="survey-option" onclick="vote()">نعم، بالتأكيد 🌱</div>
         <div class="survey-option" onclick="vote()">ربما في المستقبل ⏳</div>
+        <div class="survey-option" onclick="vote()">لا، أفضل البلاستيك</div>
         <div id="surveyResults" style="display:none; margin-top: 15px;">
-            <p style="color: var(--dark-green); font-weight:bold;">شكراً لمشاركتك! نسبة التأييد الحالية: 94%</p>
+            <p style="color: var(--dark-green); font-weight:bold;">شكراً لمشاركتك! تم تسجيل صوتك بنجاح.</p>
         </div>
     </div>
 </section>
 
 <footer>
-    <div class="quote">"حين تجتمع الجودة مع الإحصاء… تصبح الاستدامة أسلوب حياة."</div>
-    <p>مشروع مادة مراقبة الجودة - قسم الإحصاء<br>جامعة الملك عبدالعزيز</p>
+    <p>"حين تجتمع الجودة مع الإحصاء… تصبح الاستدامة أسلوب حياة."</p>
+    <p>مشروع مادة مراقبة الجودة - قسم الإحصاء - جامعة الملك عبدالعزيز</p>
 </footer>
 
 <script>
     function vote() {
         document.getElementById('surveyResults').style.display = 'block';
         document.querySelectorAll('.survey-option').forEach(el => el.style.display = 'none');
-        document.querySelector('#surveyBox h3').style.display = 'none';
     }
 </script>
 
