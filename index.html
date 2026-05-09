@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع استدامة | قسم الإحصاء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --beige: #FDFBF7;
+            --honey: #E4A853;
+            --light-green: #8DB580;
+            --dark-green: #4A6741;
+            --text-color: #3E3E3E;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--beige);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 10px 5%;
+            position: fixed;
+            width: 90%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo { font-weight: bold; font-size: 1.2rem; color: var(--dark-green); margin-bottom: 5px; }
+        nav { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        nav a { text-decoration: none; color: var(--dark-green); font-size: 0.85rem; font-weight: 500; }
+
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1605650112111-85e683398939?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 1.8rem; margin-bottom: 15px; }
+        .hero p { font-size: 1rem; max-width: 90%; }
+
+        .btn { padding: 10px 25px; border-radius: 25px; text-decoration: none; margin: 5px; font-weight: bold; font-size: 0.9rem; display: inline-block; }
+        .btn-honey { background-color: var(--honey); color: white; }
+        .btn-green { background-color: var(--light-green); color: white; }
+
+        section { padding: 50px 20px; text-align: center; }
+        h2 { color: var(--dark-green); font-size: 1.5rem; margin-bottom: 30px; position: relative; padding-bottom: 10px; }
+        h2::after { content: ''; width: 50px; height: 3px; background: var(--honey); position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+
+        .grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        @media (min-width: 600px) { .grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); } }
+
+        .card { background: var(--white); padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border-bottom: 4px solid var(--honey); text-align: right; }
+        .card h3 { font-size: 1.1rem; color: var(--dark-green); margin-top: 0; }
+        .card p { font-size: 0.9rem; margin-bottom: 0; }
+
+        /* ستايل مخصص لتعريف الإحصاء */
+        .stat-detail-box { background: white; padding: 20px; border-radius: 15px; text-align: right; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border-right: 5px solid var(--honey); }
+        .stat-detail-box h4 { color: var(--honey); margin-bottom: 10px; font-size: 1.05rem; }
+        .stat-detail-box p { font-size: 0.9rem; color: #555; margin: 5px 0; }
+
+        .stats-section { background-color: var(--dark-green); color: white; }
+        .stats-section h2 { color: white; }
+        .stat-number { font-size: 2.2rem; display: block; color: var(--honey); font-weight: bold; }
+
+        .survey-container { background: var(--white); padding: 25px; border-radius: 20px; max-width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .survey-option { background: var(--beige); margin: 8px 0; padding: 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: bold; }
+
+        footer { background: #333; color: white; padding: 30px 20px; font-size: 0.85rem; }
+        .quote { font-style: italic; font-size: 1.1rem; color: var(--honey); margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">بصمة استدامة 🐝</div>
+    <nav>
+        <a href="#about">من نحن</a>
+        <a href="#stats-info">علم الإحصاء</a>
+        <a href="#quality">الجودة</a>
+        <a href="#survey">الاستبانة</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>بديل مستدام للبلاستيك… بجودة مدروسة وإحصاء دقيق</h1>
+    <p>نحو مستقبل أخضر يجمع بين دقة الأرقام وحماية الأرض.</p>
+    <div class="hero-btns">
+        <a href="#about" class="btn btn-honey">اكتشف المشروع</a>
+        <a href="#stats-info" class="btn btn-green">الإحصاء والاستدامة</a>
+    </div>
+</section>
+
+<section id="stats-info">
+    <h2>ما هو علم الإحصاء؟</h2>
+    <div class="stat-detail-box">
+        <p>هو فرع من الرياضيات التطبيقية يختص بجمع، تنظيم، تحليل، تفسير، وعرض البيانات. يهدف إلى تحويل البيانات الخام إلى معلومات مفيدة لاستخلاص استنتاجات دقيقة، التنبؤ بالظواهر، ودعم اتخاذ القرارات في مجالات متنوعة كالاقتصاد، الطب، والعلوم الاجتماعية.</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>أقسام الإحصاء الرئيسية</h3>
+            <p>• <b>الإحصاء الوصفي:</b> ينظم ويلخص البيانات باستخدام مقاييس ورسوم بيانية.<br>
+            • <b>الإحصاء الاستدلالي:</b> يستخدم بيانات العينة لاستنتاج خصائص المجتمع.</p>
+        </div>
+        <div class="card">
+            <h3>الأهداف والأهمية</h3>
+            <p>• اتخاذ قرارات مدروسة قائمة على حقائق رقمية.<br>
+            • تحليل البيانات بكثافة وفهمها.<br>
+            • الوصول لاستنتاجات علمية دقيقة وتنبؤ بالاتجاهات.</p>
+        </div>
+        <div class="card">
+            <h3>مجالات الاستخدام</h3>
+            <p>يُستخدم بشكل أساسي في البحوث الطبية، التعداد السكاني، الأعمال والاقتصاد، والعلوم الطبيعية.</p>
+        </div>
+    </div>
+</section>
+
+<section id="about" style="background-color: #f9f9f9;">
+    <h2>من نحن؟</h2>
+    <p style="font-size: 1rem; max-width: 800px; margin: 0 auto; color: #555;">
+        نحن طالبات في قسم الإحصاء بجامعة الملك عبدالعزيز، نهدف لتقديم بديل مستدام لأغطية البلاستيك باستخدام شمع النحل الطبيعي، مع توظيف الأساليب الإحصائية لضمان الجودة.
+    </p>
+</section>
+
+<section id="quality">
+    <h2>معايير الجودة</h2>
+    <div class="grid">
+        <div class="card"><h3>✨ الإتقان</h3><p>صناعة يدوية بلمسات احترافية تضمن دقة التفاصيل.</p></div>
+        <div class="card"><h3>📏 المطابقة</h3><p>مطابقة لأعلى المعايير الصحية لسلامة الأطعمة.</p></div>
+        <div class="card"><h3>🌿 الاستدامة</h3><p>منتج صديق للبيئة 100% وقابل للتحلل طبيعياً.</p></div>
+    </div>
+</section>
+
+<section id="stats" class="stats-section">
+    <h2>الإحصاء بالأرقام</h2>
+    <div class="grid">
+        <div class="stat-item"><span class="stat-number">61%</span> هدر البلاستيك محلياً</div>
+        <div class="stat-item"><span class="stat-number">94%</span> استعداد لاستخدام البدائل</div>
+        <div class="stat-item"><span class="stat-number">9%</span> تدوير البلاستيك عالمياً</div>
+    </div>
+</section>
+
+<section id="survey">
+    <h2>شاركنا برأيك</h2>
+    <div class="survey-container" id="surveyBox">
+        <h3 style="font-size: 1rem; margin-bottom: 15px;">هل ستستخدم أغطية شمع النحل كبديل للبلاستيك؟</h3>
+        <div class="survey-option" onclick="vote()">نعم، بالتأكيد 🌱</div>
+        <div class="survey-option" onclick="vote()">ربما في المستقبل ⏳</div>
+        <div id="surveyResults" style="display:none; margin-top: 15px;">
+            <p style="color: var(--dark-green); font-weight:bold;">شكراً لمشاركتك! نسبة التأييد الحالية: 94%</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="quote">"حين تجتمع الجودة مع الإحصاء… تصبح الاستدامة أسلوب حياة."</div>
+    <p>مشروع مادة مراقبة الجودة - قسم الإحصاء<br>جامعة الملك عبدالعزيز</p>
+</footer>
+
+<script>
+    function vote() {
+        document.getElementById('surveyResults').style.display = 'block';
+        document.querySelectorAll('.survey-option').forEach(el => el.style.display = 'none');
+        document.querySelector('#surveyBox h3').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
